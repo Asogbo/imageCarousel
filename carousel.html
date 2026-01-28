@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carousel Image</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 500px;
+            height: 400px;
+            background-color: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        #imgTag {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.7);
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        button:hover {
+            background-color: rgba(255, 255, 255, 1);
+        }
+
+        .prev-btn {
+            left: 10px;
+        }
+
+        .next-btn {
+            right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="carousel-container">
+        <img src="" alt="" id="imgTag">
+        <button class="prev-btn" onclick="imagePrev()">&#10094;</button>
+        <button class="next-btn" onclick="imageNext()">&#10095;</button>
+    </div>
+</body>
+
+</html>
+<script>
+    let images = [
+        'https://cdn.wallpapersafari.com/37/80/WgrfFP.jpg',
+        'https://theanalyst.com/wp-content/uploads/2026/01/man-utd-vs-man-city-stats-premier-league.jpg',
+        'https://i.dailymail.co.uk/1s/2026/01/25/18/105815755-0-image-a-44_1769365399213.jpg',
+        'https://i2-prod.football.london/incoming/article33299209.ece/ALTERNATES/s615/1_Patrick-Dorgu.jpg',
+        'https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1V09h0.img?w=768&h=511&m=6&x=347&y=108&s=90&d=90',
+        'https://www.sportsnet.ca/wp-content/uploads/2026/01/Man-U-1-768x432.jpg',
+        'https://cloudfront-us-east-1.images.arcpublishing.com/infobae/AFP3NRZJCBBI5B5H2NHHRKKIOE.JPG',
+        'https://www.thesun.co.uk/wp-content/uploads/2026/01/harry-maguire-manchester-united-battles-1054159740_caa693.jpg?w=960',
+    ]
+    let i = 0
+    let displayImage = document.getElementById('imgTag')
+    displayImage.src = images[i];
+    function imagePrev() {
+        i--
+        if (i < 0) {
+            i = images.length - 1
+        }
+        
+        displayImage.src = images[i]
+    }
+    function imageNext() {
+        i++
+        if (i >= images.length) {
+            i = 0
+        }
+        displayImage.src = images[i]
+    }
+</script>
